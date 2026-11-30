@@ -1,0 +1,113 @@
+<!-- BEGIN Redon Istogu. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore recent earthquakes, geographic activity, and event details with the Group D Earthquake & Natural Hazard Monitor.">
+  <meta name="theme-color" content="#102d38">
+  <title>Earthquake & Natural Hazard Monitor | Group D</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to earthquake monitor</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md container page-container" aria-label="Main navigation">
+      <a class="navbar-brand brand" href="#top" aria-label="Earthquake Monitor home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M2 19h7l4-10 6 20 5-16 3 6h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>EARTHQUAKE<span class="brand-subtitle">& NATURAL HAZARD MONITOR</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="main-navigation">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-3">
+          <li class="nav-item"><a class="nav-link" href="#monitor">Monitor</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">Featured events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><span class="group-label">GROUP D</span></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="container page-container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">GLOBAL SEISMIC ACTIVITY</p>
+          <h1 id="page-title">A world<br>in <span>motion.</span></h1>
+          <p class="hero-description">Explore recent earthquakes. Find the places, magnitudes, and moments behind our changing planet.</p>
+          <a class="btn btn-signal" href="#monitor">Explore the monitor</a>
+          <p class="hero-source">Built around public earthquake data from USGS.</p>
+        </div>
+        <div class="globe-art" aria-hidden="true">
+          <svg viewBox="0 0 520 390" fill="none">
+            <defs><radialGradient id="globe-shade"><stop stop-color="#29535c"/><stop offset="1" stop-color="#102d38"/></radialGradient><clipPath id="globe-boundary"><circle cx="272" cy="194" r="155"/></clipPath></defs>
+            <circle cx="272" cy="194" r="184" stroke="#53808a" stroke-opacity=".22" stroke-dasharray="3 9"/>
+            <path d="M28 194h464M272 4v380" stroke="#53808a" stroke-opacity=".17"/>
+            <circle cx="272" cy="194" r="155" fill="url(#globe-shade)" stroke="#5d8a92" stroke-opacity=".7"/>
+            <g clip-path="url(#globe-boundary)" stroke="#5d8a92" stroke-opacity=".45">
+              <ellipse cx="272" cy="194" rx="105" ry="155"/><ellipse cx="272" cy="194" rx="41" ry="155"/><ellipse cx="272" cy="194" rx="155" ry="53"/><ellipse cx="272" cy="194" rx="155" ry="106"/>
+              <path d="M117 194h310M272 39v310"/>
+              <path d="m152 111 35-13 25 7 16 24-21 20-6 23-25 9-12-19-16-12Zm64 85 31 8 19 30-10 29-18 38-13-23-4-36-16-20Zm80-93 31-12 32 15 12 21 34 4 25 30-17 17-31-8-18 13-20-13-26 7-12-22-27-12Zm14 92 33-9 27 24-8 32-23 29-19-25-10-28Zm61 89 28-13 22 18-8 22-34-1Z" fill="#42747a" fill-opacity=".36" stroke="#82aaa8" stroke-opacity=".7"/>
+            </g>
+            <circle cx="208" cy="153" r="17" stroke="#fa936c" stroke-opacity=".4"/><circle cx="208" cy="153" r="6" fill="#fa936c"/><circle cx="354" cy="226" r="23" stroke="#fa936c" stroke-opacity=".4"/><circle cx="354" cy="226" r="7" fill="#fa936c"/><circle cx="240" cy="276" r="5" fill="#9dc9c5"/>
+            <path d="m354 226 59 32h63M208 153l-46-42H86" stroke="#9dc9c5" stroke-opacity=".55"/>
+          </svg>
+          <span class="globe-caption">ONE PLANET. CONSTANT CHANGE.</span>
+        </div>
+      </div>
+    </section>
+    <div class="container page-container main-sections">
+      <section id="monitor" class="monitor-section" aria-labelledby="monitor-title">
+        <div class="section-heading"><div><p class="eyebrow">THE OBSERVATORY</p><h2 id="monitor-title">Earthquake monitor</h2></div><a class="source-link" href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noopener noreferrer">USGS data source <span class="visually-hidden">(opens in a new tab)</span></a></div>
+        <div class="filter-panel" id="controls-host"><p class="placeholder-copy mb-0">Time range and magnitude filters will appear here when monitoring is available.</p></div>
+        <div id="status-region" class="status-region" role="status" aria-live="polite" aria-atomic="true"><span class="status-symbol" aria-hidden="true"></span>No earthquake feed loaded yet.</div>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-8"><section class="surface map-surface" aria-labelledby="map-title">
+            <div class="surface-heading"><h3 id="map-title">Global overview</h3><span class="surface-meta">Earthquake locations</span></div>
+            <div class="map-frame"><div id="map" aria-label="Earthquake location map"></div><div class="map-empty"><span class="map-empty-symbol" aria-hidden="true">+</span><p>Every event has a place.</p><span>Earthquake markers will appear when data is available.</span></div></div>
+            <div class="map-key" aria-label="Magnitude display categories"><span class="key-title">MAGNITUDE</span><span><i class="legend-dot mild" aria-hidden="true"></i>Below 2.5</span><span><i class="legend-dot moderate" aria-hidden="true"></i>2.5–&lt;4.5</span><span><i class="legend-dot severe" aria-hidden="true"></i>4.5+</span><span><i class="legend-dot unknown" aria-hidden="true"></i>Unknown</span></div>
+          </section></div>
+          <div class="col-lg-4"><section class="surface details-surface" aria-labelledby="details-title">
+            <div class="surface-heading"><h3 id="details-title">Event details</h3><span class="surface-meta">A closer look</span></div>
+            <div id="details-host" class="details-content"><div class="empty-detail"><span class="detail-orbit" aria-hidden="true"></span><h4>Select an earthquake</h4><p>Choose an event from the map, list, or featured cards to explore its details.</p></div></div>
+          </section></div>
+        </div>
+      </section>
+      <section id="featured" class="content-section" aria-labelledby="featured-title">
+        <div class="section-heading"><div><p class="eyebrow">IN FOCUS</p><h2 id="featured-title">Featured earthquakes</h2></div><p class="section-note">The highest magnitudes in your selection.</p></div>
+        <div id="featured-host" class="row g-3" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <section id="events" class="content-section" aria-labelledby="events-title">
+        <div class="section-heading"><div><p class="eyebrow">THE RECORD</p><h2 id="events-title">Earthquake events</h2></div><p class="section-note">Explore the events behind the map.</p></div>
+        <div id="events-host" class="surface events-content"><p class="placeholder-copy mb-0">No events to display. Earthquake records will appear after a feed is loaded.</p></div>
+      </section>
+      <section id="about" class="about-section" aria-labelledby="about-title">
+        <div class="about-intro"><p class="eyebrow">READING THE DATA</p><h2 id="about-title">Context matters.</h2><p>Magnitude describes an earthquake's size. Local effects also depend on depth, distance, and conditions at the surface.</p></div>
+        <div class="about-content">
+          <h3 class="h5">Our display categories</h3>
+          <div class="severity-guide"><span class="severity-badge mild">Mild · &lt;2.5</span><span class="severity-badge moderate">Moderate · 2.5–&lt;4.5</span><span class="severity-badge severe">Severe · 4.5+</span><span class="severity-badge unknown">Unknown magnitude</span></div>
+          <p class="small-copy">These labels organize the interface. They are not official hazard levels or safety assessments.</p>
+          <button class="context-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#data-context" aria-expanded="false" aria-controls="data-context">About the source and this project <span aria-hidden="true">+</span></button>
+          <div class="collapse" id="data-context"><div class="context-body"><p>This Group D Client Programming project is designed to display recent earthquake information from the USGS Earthquake Hazards Program. Event information may be revised as new measurements become available.</p><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">Visit the USGS Earthquake Hazards Program <span class="visually-hidden">(opens in a new tab)</span></a></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container page-container footer-inner"><div><p class="footer-title">Built by Group D</p><p class="footer-course">Client Programming · Earthquake & Natural Hazard Monitor</p></div><ul class="team-list" aria-label="Group members"><li>Ahmad Salman</li><li>Dren Veliu</li><li>Fjolla Beha</li><li>Leanda Berisha</li><li>Redon Istogu <span>Group leader</span></li></ul></div>
+    <div class="container page-container footer-bottom"><span>Earthquake data: USGS</span><a href="https://github.com/redoni28/earthquake-hazard-monitor" target="_blank" rel="noopener noreferrer">Project repository <span class="visually-hidden">(opens in a new tab)</span></a></div>
+  </footer>
+  <noscript><div class="noscript-message">Enable JavaScript to use earthquake filters, the map, and interactive event details.</div></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script type="module">
+    /* BEGIN Redon Istogu. */
+    import { renderFeaturedEvents } from "./js/featured.js";
+    renderFeaturedEvents([]);
+    /* END Redon Istogu. */
+  </script>
+</body>
+</html>
+<!-- END Redon Istogu. -->

@@ -1,1 +1,82 @@
-# earthquake-hazard-monitor
+# Earthquake & Natural Hazard Monitor
+
+Group D - Client Programming
+
+Repository: [redoni28/earthquake-hazard-monitor](https://github.com/redoni28/earthquake-hazard-monitor)
+
+Website: [GitHub Pages](https://redoni28.github.io/earthquake-hazard-monitor/)
+
+## Current implementation
+
+This branch implements Redon Istogu's page shell, Bootstrap navigation, group footer, severity styles/legend, and featured-event renderer. It is a foundation for the group application, not a completed earthquake monitor. API fetching, filters/sorting, event lists/details, and the Leaflet map belong to the other members and remain to be integrated.
+
+The globe in the hero is decorative, not earthquake data. The data sections show explicit empty states until the relevant components supply real data.
+
+## Run locally
+
+Serve the project folder over HTTP because JavaScript modules do not work reliably through `file://` URLs. For example, from this folder with Python installed:
+
+```text
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/`. VS Code Live Server is another option. No build step, npm install, or API key is needed for this layout. Bootstrap and Leaflet use HTTPS CDNs and need an internet connection.
+
+## Ownership and integration
+
+| Member | Responsibility | Files |
+| --- | --- | --- |
+| Ahmad Salman | USGS API and normalized data | `js/api.js` (pending) |
+| Dren Veliu | Controls, sorting, state, and integration | `js/controls.js`, `js/app.js`, `css/controls.css` (pending) |
+| Fjolla Beha | Event list and collapsible details | `js/events.js`, `css/events.css` (pending) |
+| Leanda Berisha | Leaflet map and markers | `js/map.js`, `css/map.css` (pending) |
+| Redon Istogu | Page shell, shared CSS, featured cards, publishing coordination | `index.html`, `css/site.css`, `js/featured.js`, `README.md` |
+
+The containers are `controls-host`, `status-region`, `featured-host`, `events-host`, `details-host`, and `map`. Replace the relevant host's initial content when rendering. Once Leaflet initializes inside `map`, its background covers the map placeholder; the map owner can also remove `.map-empty` after successful initialization. Preserve provider attribution.
+
+The page loads Bootstrap 5.3.9 and its bundle for navbar/collapse behavior, plus Leaflet 1.9.4's global `L`. Once teammate files exist, add `./css/controls.css`, `./css/events.css`, and `./css/map.css` after `site.css`, and replace the final inline module with:
+
+```html
+<script type="module" src="./js/app.js"></script>
+```
+
+Dren's app imports the modules, initializes the map once, and replaces initial feedback through `setStatus()`. The shell does not request nonexistent teammate files, so it can be previewed before integration without missing-file errors. Keep local asset paths relative for the Pages repository subpath.
+
+### Featured renderer
+
+`renderFeaturedEvents(events, { onSelect, getSeverity })` is exported from `js/featured.js`. It targets `featured-host` and returns the number of displayed cards (0 to 3).
+
+Pass normalized events with `id`, `magnitude`, `place`, `time` (UTC epoch milliseconds), `latitude`, and `longitude`. The renderer copies and ranks the array by descending magnitude, preserves input order for ties, places missing/nonfinite magnitudes last, and does not modify the source array or objects. API strings use `textContent`.
+
+`onSelect` receives the event ID. Dren resolves it, opens Fjolla's details, and focuses Leanda's marker where possible. Buttons are disabled if no callback is supplied.
+
+Pass Ahmad's shared `getSeverity` helper as the optional callback during integration. A local fallback uses the agreed thresholds so the renderer works independently before `api.js` exists. Missing magnitude uses `unknown`. Event times display in UTC; absent/invalid fields have explicit fallbacks. Valid zero magnitudes and coordinates are preserved.
+
+Use category classes `mild`, `moderate`, `severe`, and `unknown` with `severity-badge`, `featured-card`, or `legend-dot`. Thresholds are below 2.5, 2.5 to below 4.5, and 4.5 or higher. These are interface labels, not official hazard or safety assessments.
+
+## Review checklist
+
+- Check phone, tablet, and desktop layouts; keyboard focus; navbar and source-information collapse; all five footer names; and asset loading under `/earthquake-hazard-monitor/`.
+- Check cards with no data, over three events, zero/negative/missing magnitudes, ties, invalid times, long/HTML-like location text, and selection after repeated rendering.
+- Leanda reviews Redon's layout/cards. Each member must review and understand their code and retain only the required BEGIN/END authorship comments in code. Ownership labels identify the planned contributor; members must verify and explain their actual contributions before submission.
+
+## Verification completed for this branch
+
+Ten automated DOM checks passed: ranking/immutability, missing magnitudes and stable ties, empty/invalid input, severity boundaries, helper injection, literal external text, UTC/invalid times, coordinate fallbacks, selection after re-render, and page containers/names/anchors. Temporary QA dependencies are outside the project and are not needed to run it.
+
+The local browser preview loaded without captured JavaScript errors. Navbar and source-information collapse both expanded successfully. At 320, 390, 768, and 1440 pixel viewport settings, the measured document width did not exceed the available viewport. Desktop and phone previews were visually inspected. Real feed/map/list integration and final hosted testing remain pending.
+
+## Sources
+
+- [Bootstrap quick start](https://getbootstrap.com/docs/5.3/getting-started/introduction/) - 5.3.9 CDN assets with published integrity hashes.
+- [Leaflet installation](https://leafletjs.com/install.html) - stable 1.9.4 assets with published integrity hashes.
+- [USGS GeoJSON documentation](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) - planned data source, not yet fetched by this branch.
+- Supplied `CP - Assignment D.pdf` - course requirements.
+
+Third-party library code is loaded externally and is not a team member's contribution.
+
+## Publishing and submission
+
+Work on `feature/redon-layout` and review before merging into `main`. Pages publishes `main` and `/(root)`; a feature-branch push does not update the public website. After integration, verify deployment and test the published URL.
+
+The official deadline is Sunday, December 6, 2026, at 23:59 in the course's deadline timezone. Redon submits the complete final ZIP through myCourses and emails the hosted link to `erogova@auk.org`. The team targets December 6 at 20:00 to leave a buffer. Record the final commit and ensure the ZIP matches the hosted version. This foundation is not the finished assignment or its submission. The mandatory presentation date/time will be announced separately.
