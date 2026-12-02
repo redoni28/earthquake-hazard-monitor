@@ -6,7 +6,7 @@ Import `loadEarthquakes` and `getSeverity` from `js/api.js`. Call `loadEarthquak
 
 ## Checks
 
-Local Node tests with simulated fetch responses passed for all four range URL constructions, coordinate order, zero values, missing fields, skipped invalid records, empty results, malformed response, HTTP 503, network rejection, invalid JSON, unsupported range and severity boundaries. Live requests and GitHub Pages integration have not been verified.
+Local Node tests with simulated fetch responses passed for all four range URL constructions, coordinate order, zero values, missing fields, skipped invalid records, empty results, malformed response, HTTP 503, network rejection, invalid JSON, unsupported range and severity boundaries. In team integration testing, Redon confirmed that all four live USGS feeds (hour, day, week, and month) worked with the map and featured cards. Full mobile and desktop testing of the deployed site is pending until the remaining modules are merged.
 
 After deployment, open the browser console on the project page and run:
 
