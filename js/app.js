@@ -99,6 +99,10 @@ function changeSettings(next) {
   }
 }
 
-initMap({ onSelect: selectEvent });
+/* END Dren Veliu. */
+/* BEGIN Redon Istogu. */
+initMap({ onSelect: selectEvent, getSeverity });
+/* END Redon Istogu. */
+/* BEGIN Dren Veliu. */
 initControls({ onChange: changeSettings, onRetry: loadRange });
 /* END Dren Veliu. */

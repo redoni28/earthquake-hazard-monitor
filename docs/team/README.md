@@ -10,4 +10,4 @@ Each folder contains that member's assignment and a section for their actual imp
 
 Start with the [collaboration guide](../../CONTRIBUTING.md) and [shared interfaces](../team-plan.md). Keep your runtime source in the agreed shared `js/` and `css/` folders, work on your own feature branch, and update your handoff section before review.
 
-Current repository status when these folders were created: Redon's layout/cards are merged into `main`. Dren has implementation work on `feature/dren-controls` awaiting review/integration. These folders do not imply that any feature is finished, reviewed, or submitted.
+Current integration status: Redon's layout/cards, Dren's controls/application logic, and Leanda's map are combined. The page enables the control interface and map while clearly stating that no earthquake feed is connected. Ahmad's API and Fjolla's event/details modules still need to be supplied and integrated. These folders do not imply that the full application is finished or submitted.
