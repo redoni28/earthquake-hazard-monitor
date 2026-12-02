@@ -59,9 +59,9 @@ Official group deadline: Sunday, December 6, 2026, 23:59. Redon submits the fina
 
 Update this section in your own pull request. These fields are a template, not a completion record.
 
-- Actual implementation status:
-- Files changed:
-- Checks performed and results:
-- Remaining issues or dependencies:
-- Pull request link:
-- What I will demonstrate and explain:
+- Actual implementation status: The controls, filtering, sorting, and selection logic are implemented. Full integration with the team’s modules is pending.
+- Files changed:  `js/controls.js`, `js/app.js`, and `css/controls.css`.
+- Checks performed and results: Browser checks passed for magnitude thresholds, sorting with missing values, rapid range changes, empty results, retry, and keyboard navigation. The checks used Redon’s layout and cards with test substitutes for the API, list, and map.
+- Remaining issues or dependencies: Test the full app with Ahmad’s API, Fjolla’s list and details, and Leanda’s map using live USGS data.
+- Pull request link:  https://github.com/redoni28/earthquake-hazard-monitor/pull/2
+- What I will demonstrate and explain: Changing the time period fetches new data. Changing the minimum magnitude or sort order updates the loaded results locally. I’ll also demonstrate retry after a failed request.
