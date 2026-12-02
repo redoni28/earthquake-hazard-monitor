@@ -12,7 +12,7 @@ This is a proposed team allocation based on the assignment brief. File names, fu
 
 - Repository: https://github.com/redoni28/earthquake-hazard-monitor
 - GitHub Pages: https://redoni28.github.io/earthquake-hazard-monitor/
-- Current integration: Redon's layout/cards, Dren's controls/application logic, and Leanda's map are combined. The public entry enables the map and control interface with an explicit no-feed message. Ahmad's API and Fjolla's event/details modules are still absent, so full live-data startup and final hosted acceptance remain pending.
+- Current integration: Redon's layout/cards, Dren's controls/application logic, Leanda's map, and Ahmad's API are merged. The API passed review checks and all four live-feed checks. The public entry still enables only the map and control interface with an explicit no-feed message because Fjolla's event/details module is absent; full startup and final hosted acceptance remain pending.
 
 ## Equal division of work
 
