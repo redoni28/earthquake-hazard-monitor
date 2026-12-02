@@ -1,4 +1,4 @@
-
+/* BEGIN Leanda Berisha. */
 let map;
 let markerLayer;
 let selectionCallback;
@@ -249,3 +249,4 @@ export function focusEvent(id) {
 
     marker.openPopup();
 }
+/* END Leanda Berisha. */
