@@ -6,6 +6,10 @@ Repository: [redoni28/earthquake-hazard-monitor](https://github.com/redoni28/ear
 
 Website: [GitHub Pages](https://redoni28.github.io/earthquake-hazard-monitor/)
 
+## Start here, team
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow, file ownership, and review process. Each member has a [task and handoff folder](docs/team/) under `docs/team/`. The [shared team plan](docs/team-plan.md) defines module interfaces and internal milestones. Application code stays in the shared `js/` and `css/` folders.
+
 ## Current implementation
 
 This branch implements Redon Istogu's page shell, Bootstrap navigation, group footer, severity styles/legend, and featured-event renderer. It is a foundation for the group application, not a completed earthquake monitor. API fetching, filters/sorting, event lists/details, and the Leaflet map belong to the other members and remain to be integrated.
