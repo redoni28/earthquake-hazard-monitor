@@ -179,9 +179,9 @@ export function renderEvents(events, { onSelect } = {}) {
 
         button.addEventListener("click", () => {
             if (typeof onSelect === "function") {
-                onSelect(earthquake.id);
-            }
-        });
+              onSelect(earthquake.id);
+          }
+        }); 
 
         actionCell.append(button);
         row.append(actionCell);
