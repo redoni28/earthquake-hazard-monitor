@@ -1,8 +1,11 @@
+
 # Leanda Berisha - Leaflet map and geographic interaction
 
 Group D: Earthquake & Natural Hazard Monitor
 
 Branch: `feature/leanda-map`
+
+Refactoring branch: `feature/leanda-map-refactor`
 
 Your files: `js/map.js` and `css/map.css`
 
@@ -56,14 +59,69 @@ Hosted site: https://redoni28.github.io/earthquake-hazard-monitor/
 
 Official group deadline: Sunday, December 6, 2026, 23:59. Redon submits the final ZIP through myCourses and emails the hosted link.
 
-
 ## Your handoff notes
 
-Update this section in your own pull request. These fields are a template, not a completion record.
+### Actual implementation status
 
-- Actual implementation status:
-- Files changed:
-- Checks performed and results:
-- Remaining issues or dependencies:
-- Pull request link:
-- What I will demonstrate and explain:
+The map refactoring changes are completed locally.
+
+- Imported `getSeverity` directly from `api.js`.
+- Removed duplicate severity classification logic.
+- Replaced the custom popup button with Bootstrap classes.
+- Used `btn btn-success btn-sm w-100 mt-2` for the popup button.
+- Used Bootstrap utilities for popup text and spacing.
+- Removed redundant custom CSS.
+- Retained marker handling, coordinate validation, popups, selection callbacks and responsive map sizing.
+- Preserved the existing authorship markers.
+
+### Files changed
+
+- `js/map.js`
+- `css/map.css`
+- `docs/team/leanda-berisha/README.md`
+
+### Checks performed and results
+
+Testing date: December 4, 2026.
+
+- Local HTTP server: Passed.
+- Leaflet map initialization: Passed.
+- OpenStreetMap tiles: Passed.
+- Zoom controls displayed: Passed.
+- Magnitude legend displayed: Passed.
+- OpenStreetMap attribution displayed: Passed.
+- Empty-state message displayed: Passed.
+- Browser console: No visible JavaScript errors.
+- Browser issues: None detected.
+- Live earthquake markers: Pending.
+- Popup and Bootstrap button: Pending.
+- Filter synchronization: Pending.
+- Mobile and tablet testing: Pending.
+
+### Remaining issues or dependencies
+
+The current main branch does not display live earthquake data in the local test. Full marker, popup and event selection testing will be performed after the team's live-data integration is merged.
+
+Final testing on GitHub Pages is also pending.
+
+### Pull request link
+
+Pending creation.
+
+### What I will demonstrate and explain
+
+- How Leaflet initializes the interactive map.
+- How latitude and longitude determine marker positions.
+- How earthquake magnitude determines marker size.
+- How the shared `getSeverity` function determines severity colors.
+- How popups display earthquake information.
+- How callbacks connect the map to the event details panel.
+- How old markers are removed when filters change.
+- How the map adjusts to different screen sizes.
+- How Bootstrap reduces unnecessary custom CSS.
+
+### Refactoring deadline
+
+Saturday, December 5, 2026, at 12:00.
+
+Final integration and testing before the team freeze at 18:00.

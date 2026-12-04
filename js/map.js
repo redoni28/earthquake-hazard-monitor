@@ -1,4 +1,6 @@
 /* BEGIN Leanda Berisha. */
+import { getSeverity } from "./api.js";
+
 let map;
 let markerLayer;
 let selectionCallback;
@@ -14,21 +16,8 @@ const colors = {
     unknown: "#71828c"
 };
 
-function defaultSeverity(magnitude) {
-    if (!Number.isFinite(magnitude)) return "unknown";
-    if (magnitude < 2.5) return "mild";
-    if (magnitude < 4.5) return "moderate";
-    return "severe";
-}
-
-let resolveSeverity = defaultSeverity;
-
-export function initMap({
-    onSelect,
-    getSeverity = defaultSeverity
-} = {}) {
+export function initMap({ onSelect } = {}) {
     selectionCallback = onSelect;
-    resolveSeverity = getSeverity;
 
     if (map) return;
 
@@ -74,9 +63,7 @@ export function initMap({
     });
 
     tiles.on("load", () => {
-        if (!tileFailed) {
-            showMarkerCount();
-        }
+        if (!tileFailed) showMarkerCount();
     });
 
     tiles.addTo(map);
@@ -114,10 +101,12 @@ function createPopup(event, severity) {
     popup.className = "earthquake-popup";
 
     const title = document.createElement("h6");
+    title.className = "fw-bold mb-2";
     title.textContent = event.place ||
         `${event.latitude}, ${event.longitude}`;
 
     const magnitude = document.createElement("p");
+    magnitude.className = "small my-2";
     magnitude.textContent = `Magnitude: ${
         Number.isFinite(event.magnitude)
             ? event.magnitude
@@ -130,6 +119,8 @@ function createPopup(event, severity) {
         + severity.slice(1);
 
     const time = document.createElement("p");
+    time.className = "small my-2";
+
     const date = new Date(event.time);
 
     time.textContent = Number.isFinite(event.time)
@@ -140,13 +131,14 @@ function createPopup(event, severity) {
         : "Time unavailable";
 
     const depth = document.createElement("p");
+    depth.className = "small my-2";
     depth.textContent = Number.isFinite(event.depthKm)
         ? `Depth: ${event.depthKm} km`
         : "Depth unavailable";
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "map-details-button";
+    button.className = "btn btn-success btn-sm w-100 mt-2";
     button.textContent = "View event details";
 
     button.disabled =
@@ -184,11 +176,7 @@ export function updateMap(events = []) {
             || !event.id.trim()
             || markers.has(event.id)) continue;
 
-        const category = resolveSeverity(event.magnitude);
-
-        const severity = Object.hasOwn(colors, category)
-            ? category
-            : "unknown";
+        const severity = getSeverity(event.magnitude);
 
         const position = [
             event.latitude,
@@ -207,9 +195,7 @@ export function updateMap(events = []) {
             fillOpacity: 0.8
         });
 
-        marker.bindPopup(() => {
-            return createPopup(event, severity);
-        });
+        marker.bindPopup(() => createPopup(event, severity));
 
         marker.on("click", () => {
             selectionCallback?.(event.id);

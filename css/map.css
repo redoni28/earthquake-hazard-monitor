@@ -1,3 +1,4 @@
+
 /* BEGIN Leanda Berisha. */
 #map {
     width: 100%;
@@ -17,39 +18,6 @@
     max-width: 240px;
     color: var(--ink);
     overflow-wrap: anywhere;
-}
-
-.earthquake-popup h6 {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.earthquake-popup p {
-    font-size: 13px;
-    margin: 8px 0;
-}
-
-.map-details-button {
-    width: 100%;
-    background: var(--teal);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-.map-details-button:hover {
-    background: #104b45;
-}
-
-.map-details-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
 }
 
 .map-status {
@@ -73,11 +41,6 @@
 @media (max-width: 767.98px) {
     #map {
         height: 320px;
-    }
-
-    .map-frame {
-        height: auto;
-        min-height: 0;
     }
 
     .map-status {
