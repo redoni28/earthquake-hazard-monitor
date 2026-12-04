@@ -18,7 +18,6 @@ const fields = [
   }
 ];
 
-let retry;
 
 const alertColors = { loading: "info", ready: "success", empty: "warning", error: "danger" };
 let retry;
