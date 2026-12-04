@@ -1,0 +1,15 @@
+
+/* BEGIN Fjolla Beha. */
+
+.event-location {
+    min-width: 180px;
+    max-width: 320px;
+    overflow-wrap: anywhere;
+}
+
+.event-time {
+    min-width: 175px;
+    white-space: nowrap;
+}
+
+/* END Fjolla Beha. */

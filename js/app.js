@@ -105,4 +105,5 @@ initMap({ onSelect: selectEvent, getSeverity });
 /* END Redon Istogu. */
 /* BEGIN Dren Veliu. */
 initControls({ onChange: changeSettings, onRetry: loadRange });
+loadRange();
 /* END Dren Veliu. */
