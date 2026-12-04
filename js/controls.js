@@ -20,82 +20,62 @@ const fields = [
 
 let retry;
 
+const alertColors = { loading: "info", ready: "success", empty: "warning", error: "danger" };
+let retry;
+
+function renderField({ name, label, initial, options }) {
+  const choices = options.map(([value, text]) =>
+    `<option value="${value}" ${value === initial ? "selected" : ""}>${text}</option>`
+  );
+  return `<div class="col-12 col-sm-6 col-lg-3">
+    <label class="form-label fw-semibold" for="control-${name}">${label}</label>
+    <select class="form-select" id="control-${name}" name="${name}" aria-describedby="controls-feedback">
+      ${choices.join("")}
+    </select>
+  </div>`;
+}
+
 export function initControls({ onChange, onRetry }) {
   retry = onRetry;
   const host = document.getElementById("controls-host");
-  const group = document.createElement("fieldset");
-  group.className = "row g-3 earthquake-controls";
-  const legend = document.createElement("legend");
-  legend.className = "visually-hidden";
-  legend.textContent = "Filter and sort earthquakes";
-  group.append(legend);
-
-  const feedback = document.createElement("p");
-  feedback.id = "controls-feedback";
-  feedback.className = "mb-0 text-danger";
-  feedback.setAttribute("role", "alert");
-  const selects = {};
-  for (const field of fields) {
-    const column = document.createElement("div");
-    column.className = "col-12 col-sm-6 col-lg-3";
-    const label = document.createElement("label");
-    const select = document.createElement("select");
-    select.id = "control-" + field.name;
-    select.name = field.name;
-    select.className = "form-select";
-    label.htmlFor = select.id;
-    label.className = "form-label";
-    label.textContent = field.label;
-    for (const [value, text] of field.options) {
-      select.add(new Option(text, value));
-    }
-    select.value = field.initial;
-    selects[field.name] = select;
-    column.append(label, select);
-    group.append(column);
-  }
+  host.innerHTML = `<fieldset class="row g-3">
+    <legend class="visually-hidden">Filter and sort earthquakes</legend>
+    ${fields.map(renderField).join("")}
+  </fieldset>
+  <p id="controls-feedback" class="text-danger mb-0" role="alert"></p>`;
+  const group = host.querySelector("fieldset");
+  const feedback = document.getElementById("controls-feedback");
 
   function emitSettings() {
     const settings = {};
     const invalid = [];
     for (const { name, label, options } of fields) {
-      const select = selects[name];
-      if (options.some(([value]) => value === select.value)) {
-        select.removeAttribute("aria-invalid");
-        select.removeAttribute("aria-describedby");
-      } else {
-        select.setAttribute("aria-invalid", "true");
-        select.setAttribute("aria-describedby", feedback.id);
-        invalid.push(label.toLowerCase());
-      }
+      const select = group.elements.namedItem(name);
+      const valid = options.some(([value]) => value === select.value);
+      select.classList.toggle("is-invalid", !valid);
+      select.setAttribute("aria-invalid", String(!valid));
+      if (!valid) invalid.push(label.toLowerCase());
       settings[name] = select.value;
     }
     feedback.textContent = invalid.length ? "Choose a listed option for " + invalid.join(", ") + "." : "";
     if (invalid.length) return;
-    if (settings.minMagnitude !== "all") {
-      settings.minMagnitude = Number(settings.minMagnitude);
-    }
+    if (settings.minMagnitude !== "all") settings.minMagnitude = Number(settings.minMagnitude);
     onChange(settings);
   }
 
   group.addEventListener("change", emitSettings);
-  host.replaceChildren(group, feedback);
   emitSettings();
 }
 
 export function setStatus({ state, message }) {
   const region = document.getElementById("status-region");
   region.dataset.state = state;
-  region.setAttribute("role", "status");
-  region.setAttribute("aria-live", "polite");
-  region.setAttribute("aria-atomic", "true");
-  const text = document.createElement("span");
-  text.textContent = message;
-  region.replaceChildren(text);
-  if (state === "error" && typeof retry === "function") {
+  region.className = `alert alert-${alertColors[state]} d-flex flex-wrap align-items-center gap-2 my-3`;
+  region.textContent = message;
+  if (state === "error" && retry) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "btn btn-sm btn-outline-dark";
+    button.className = "btn btn-sm btn-outline-danger";
     button.textContent = "Retry";
     button.addEventListener("click", () => {
       document.getElementById("control-range").focus();
