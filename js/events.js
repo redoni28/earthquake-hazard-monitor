@@ -11,10 +11,10 @@ const severityLabels = {
 };
 
 const severityClasses = {
-    mild: "success",
-    moderate: "warning",
-    severe: "danger",
-    unknown: "secondary"
+    mild: "mild",
+    moderate: "moderate",
+    severe: "severe",
+    unknown: "unknown"
 };
 
 function formatMagnitude(value) {
@@ -49,7 +49,7 @@ function createSeverityBadge(magnitude) {
     const severity = getSeverity(magnitude);
     const badge = document.createElement("span");
 
-    badge.className = `badge text-bg-${severityClasses[severity]}`;
+    badge.className = `badge severity-badge ${severityClasses[severity]}`;
     badge.textContent = severityLabels[severity];
 
     return badge;
