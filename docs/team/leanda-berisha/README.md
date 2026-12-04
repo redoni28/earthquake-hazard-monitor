@@ -106,7 +106,7 @@ Final testing on GitHub Pages is also pending.
 
 ### Pull request link
 
-Pending creation.
+https://github.com/redoni28/earthquake-hazard-monitor/pull/6
 
 ### What I will demonstrate and explain
 
