@@ -6,7 +6,6 @@ import { initMap, updateMap, focusEvent } from "./map.js";
 import { renderFeaturedEvents } from "./featured.js";
 
 const detailsHost = document.getElementById("details-host");
-const initialDetails = detailsHost.cloneNode(true);
 
 let settings;
 let loadedEvents = [];
@@ -29,9 +28,11 @@ function selectEvent(id) {
   if (!event) return;
   selectedId = id;
   renderEventDetails(event);
-  if (Number.isFinite(event.latitude) && Math.abs(event.latitude) <= 90 &&
-      Number.isFinite(event.longitude) && Math.abs(event.longitude) <= 180) {
-    focusEvent(id);
+  focusEvent(id);
+  if (window.matchMedia("(max-width: 767.98px)").matches) {
+    detailsHost.tabIndex = -1;
+    detailsHost.focus({ preventScroll: true });
+    detailsHost.scrollIntoView({ block: "start" });
   }
 }
 
@@ -39,7 +40,7 @@ function updateViews(events) {
   visibleEvents = events;
   if (selectedId !== null && !events.some(event => event.id === selectedId)) {
     selectedId = null;
-    detailsHost.replaceChildren(...initialDetails.cloneNode(true).childNodes);
+renderEventDetails(null);
   }
   renderEvents(events, { onSelect: selectEvent });
   updateMap(events);
@@ -76,7 +77,6 @@ async function loadRange() {
   let events;
   try {
     events = await loadEarthquakes({ range: settings.range });
-    if (!Array.isArray(events)) throw new TypeError("Expected an array of earthquakes.");
   } catch {
     if (currentRequest !== requestNumber) return;
     feedState = "error";
