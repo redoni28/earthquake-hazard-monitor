@@ -58,8 +58,11 @@ function applySettings() {
   updateViews(matching);
 
   if (matching.length) {
-    setStatus({ state: "ready", message: `Showing ${matching.length} of ${loadedEvents.length} earthquakes.` });
-  } else {
+const tableRows = document.querySelectorAll("#events-host tbody tr").length;
+setStatus({
+  state: "ready",
+  message: `Showing ${tableRows} in the table (${matching.length.toLocaleString("en-US")} matching, ${loadedEvents.length.toLocaleString("en-US")} loaded).`
+});  } else {
     const message = loadedEvents.length
       ? "No earthquakes match this minimum magnitude. Choose a lower threshold."
       : "No earthquakes were reported for this time period. Try a different period.";
