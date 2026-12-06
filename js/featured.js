@@ -39,7 +39,7 @@ export function renderFeaturedEvents(events, { onSelect } = {}) {
     body.append(
       top,
       element("h3", "h6", event.place),
-      element("p", "small text-body-secondary", new Date(event.time).toLocaleString("en-GB", { timeZone: "UTC" }) + " UTC"),
+      element("p", "small text-body-secondary", new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC" }).format(new Date(event.time)) + " UTC"),
       button
     );
     card.append(body);
