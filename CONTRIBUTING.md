@@ -7,7 +7,7 @@ We are building one application in one repository. Use a feature branch for your
 | Member | Task and handoff folder | Application files | Branch |
 | --- | --- | --- | --- |
 | Ahmad Salman | [Ahmad's task](docs/team/ahmad-salman/README.md) | `js/api.js` | `feature/ahmad-api` |
-| Dren Veliu | [Dren's task](docs/team/dren-veliu/README.md) | `js/app.js`, `js/controls.js`, `css/controls.css` | `feature/dren-controls` |
+| Dren Veliu | [Dren's task](docs/team/dren-veliu/README.md) | `js/app.js`, `js/controls.js` | `feature/dren-controls` |
 | Fjolla Beha | [Fjolla's task](docs/team/fjolla-beha/README.md) | `js/events.js`, `css/events.css` | `feature/fjolla-events` |
 | Leanda Berisha | [Leanda's task](docs/team/leanda-berisha/README.md) | `js/map.js`, `css/map.css` | `feature/leanda-map` |
 | Redon Istogu | [Redon's task](docs/team/redon-istogu/README.md) | `index.html`, `css/site.css`, `js/featured.js`, `README.md` | `feature/redon-layout` |

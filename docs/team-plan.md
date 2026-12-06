@@ -12,14 +12,14 @@ This is a proposed team allocation based on the assignment brief. File names, fu
 
 - Repository: https://github.com/redoni28/earthquake-hazard-monitor
 - GitHub Pages: https://redoni28.github.io/earthquake-hazard-monitor/
-- Current integration: Redon's layout/cards, Dren's controls/application logic, Leanda's map, and Ahmad's API are merged. The API passed review checks and all four live-feed checks. The public entry still enables only the map and control interface with an explicit no-feed message because Fjolla's event/details module is absent; full startup and final hosted acceptance remain pending.
+- Current integration (December 6, 2026): all five modules are merged into `main` and published on GitHub Pages. The hosted app was tested with live USGS data for all four time periods, filters, sorting, selection from the map, table and cards, collapsible details, error/retry, and a phone-width layout.
 
 ## Equal division of work
 
 | Member | Main responsibility | Owned files | Peer review |
 | --- | --- | --- | --- |
 | Ahmad Salman | USGS fetching, GeoJSON parsing, normalized event data, severity helper | `js/api.js`, data-check fixtures under `checks/ahmad/` | Review Dren's controls and sorting |
-| Dren Veliu | Filter controls, sorting, application state, loading/error/empty states, module wiring | `js/controls.js`, `js/app.js`, `css/controls.css` | Review Fjolla's list and details |
+| Dren Veliu | Filter controls, sorting, application state, loading/error/empty states, module wiring | `js/controls.js`, `js/app.js` | Review Fjolla's list and details |
 | Fjolla Beha | Responsive event list/table, event selection, collapsible event details, USGS links | `js/events.js`, `css/events.css` | Review Leanda's map |
 | Leanda Berisha | Leaflet map, markers, popups, map selection, filtered-map updates | `js/map.js`, `css/map.css` | Review Redon's layout and featured cards |
 | Redon Istogu | Bootstrap page shell, navbar/footer, featured cards, shared styling, deployment and submission | `index.html`, `css/site.css`, `js/featured.js`, `README.md` | Review Ahmad's API/data handling |
