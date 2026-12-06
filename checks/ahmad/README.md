@@ -17,5 +17,3 @@ import('./checks/ahmad/api-checks.js').then(function(module) {
 ```
 
 Check the four range results and the expected invalid-range error. To demonstrate network failure, enable Offline in browser DevTools and run again after the module has loaded. Restore the network afterwards.
-
-Review the implementation and confirm course AI-use rules before claiming authorship. The authorship markers are provided for review according to the assigned file convention.
