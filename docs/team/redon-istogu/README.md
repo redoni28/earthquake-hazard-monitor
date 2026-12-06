@@ -53,11 +53,9 @@ Hosted site: https://redoni28.github.io/earthquake-hazard-monitor/
 
 ## Your handoff notes
 
-Update this section in your own pull request. These fields are a template, not a completion record.
-
-- Actual implementation status:
-- Files changed:
-- Checks performed and results:
-- Remaining issues or dependencies:
-- Pull request link:
-- What I will demonstrate and explain:
+- Actual implementation status: Complete. The Bootstrap 5 page shell (navbar, hero, monitor layout, legend, about section, footer with all five members), shared severity styles, and the featured cards are merged and published.
+- Files changed: `index.html`, `css/site.css`, `js/featured.js`, `README.md`, the team documents, and the one-line `initMap` call in `js/app.js`.
+- Checks performed and results: On the hosted site (December 6, 2026) with live USGS data: all four time periods, the magnitude filters and sorting, selection from the map, table and featured cards, collapsible details, the USGS event link, error and retry with the network blocked, the mobile navbar and a 375 px phone layout with no horizontal page scroll. The browser console showed no errors.
+- Remaining issues or dependencies: Submit the final ZIP through myCourses and email the hosted link before the deadline.
+- Pull request link: https://github.com/redoni28/earthquake-hazard-monitor/pull/5 and https://github.com/redoni28/earthquake-hazard-monitor/pull/10
+- What I will demonstrate and explain: Bootstrap breakpoints and the responsive layout, how `renderFeaturedEvents()` copies and ranks the filtered events to build the three cards, relative paths for GitHub Pages, and the deployment from `main`.
