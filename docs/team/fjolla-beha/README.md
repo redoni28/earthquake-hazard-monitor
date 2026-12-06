@@ -2,7 +2,7 @@
 
 Group D: Earthquake & Natural Hazard Monitor
 
-Branch: `feature/fjolla-events`
+Branch: `feature/fjolla-events-cleanup`
 
 Your files: `js/events.js` and `css/events.css`
 
@@ -59,11 +59,25 @@ Official group deadline: Sunday, December 6, 2026, 23:59. Redon submits the fina
 
 ## Your handoff notes
 
-Update this section in your own pull request. These fields are a template, not a completion record.
-
-- Actual implementation status:
-- Files changed:
-- Checks performed and results:
-- Remaining issues or dependencies:
-- Pull request link:
-- What I will demonstrate and explain:
+- **Actual implementation status:** Completed and tested. Simplified the earthquake event list and details view using Bootstrap 5.3 while preserving the existing functionality.
+- **Files changed:** `js/events.js` and `css/events.css`.
+- **Checks performed and results:**
+  - `node --check js/events.js` — passed.
+  - Bootstrap responsive events table — passed.
+  - Maximum 200 displayed rows — passed (195 rows in the tested dataset).
+  - Severity badges using Ahmad's `getSeverity()` — passed.
+  - Event selection and matching details — passed.
+  - Bootstrap collapse hide/show — passed.
+  - Original USGS event link — passed.
+  - Mobile horizontal table scrolling — passed.
+- **Remaining issues or dependencies:** Final integration and team-wide phone/laptop testing. Cleanup PR still needs to be committed, pushed, and reviewed.
+- **Pull request link:** Pending.
+- **What I will demonstrate and explain:**
+  1. How `renderEvents()` creates the responsive earthquake table.
+  2. How Bootstrap classes handle table styling, badges, alerts, and list groups.
+  3. How `getSeverity()` is imported from `api.js`.
+  4. How `events.slice(0, 200)` limits displayed rows.
+  5. How clicking View Details calls `onSelect(event.id)`.
+  6. How `renderEventDetails()` displays earthquake information.
+  7. How Bootstrap collapse hides and shows the details.
+  8. How the USGS source link opens the original event page.

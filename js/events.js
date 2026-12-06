@@ -10,36 +10,29 @@ const severityLabels = {
     unknown: "Unknown"
 };
 
-function formatMagnitude(magnitude) {
-    return Number.isFinite(magnitude)
-        ? magnitude.toFixed(1)
-        : "Unavailable";
+const severityClasses = {
+    mild: "mild",
+    moderate: "moderate",
+    severe: "severe",
+    unknown: "unknown"
+};
+
+function formatMagnitude(value) {
+    return Number.isFinite(value) ? value.toFixed(1) : "Unavailable";
 }
 
-function formatDepth(depth) {
-    return Number.isFinite(depth)
-        ? `${depth} km`
-        : "Unavailable";
+function formatDepth(value) {
+    return Number.isFinite(value) ? `${value} km` : "Unavailable";
 }
 
 function formatCoordinates(value, direction) {
-    if (!Number.isFinite(value)) {
-        return "Unavailable";
-    }
-
-    return `${Math.abs(value).toFixed(4)}° ${direction}`;
+    return Number.isFinite(value)
+        ? `${Math.abs(value).toFixed(4)}° ${direction}`
+        : "Unavailable";
 }
 
 function formatEventTime(timestamp) {
-    if (!Number.isFinite(timestamp)) {
-        return "Time unavailable";
-    }
-
-    const date = new Date(timestamp);
-
-    if (!Number.isFinite(date.getTime())) {
-        return "Time unavailable";
-    }
+    if (!Number.isFinite(timestamp)) return "Time unavailable";
 
     return `${new Intl.DateTimeFormat("en-GB", {
         day: "2-digit",
@@ -49,148 +42,92 @@ function formatEventTime(timestamp) {
         minute: "2-digit",
         second: "2-digit",
         timeZone: "UTC"
-    }).format(date)} UTC`;
+    }).format(new Date(timestamp))} UTC`;
 }
 
-function getSeverityClass(magnitude) {
+function createSeverityBadge(magnitude) {
     const severity = getSeverity(magnitude);
-
-    return Object.hasOwn(severityLabels, severity)
-        ? severity
-        : "unknown";
-}
-
-function createSeverityBadge(severity) {
     const badge = document.createElement("span");
 
-    badge.className = `severity-badge ${severity}`;
+    badge.className = `badge severity-badge ${severityClasses[severity]}`;
     badge.textContent = severityLabels[severity];
 
     return badge;
 }
 
-function createTableCell(content, className = "") {
+function createCell(value, className = "") {
     const cell = document.createElement("td");
-
-    cell.textContent = content;
     cell.className = className;
-
+    cell.textContent = value;
     return cell;
 }
 
 export function renderEvents(events, { onSelect } = {}) {
     const host = document.getElementById("events-host");
-
-    if (!host) {
-        return;
-    }
+    if (!host) return;
 
     if (!Array.isArray(events) || events.length === 0) {
-        const empty = document.createElement("div");
-
-        empty.className = "events-empty";
-        empty.textContent =
-            "No earthquake events are available for this selection.";
-
-        host.replaceChildren(empty);
+        const alert = document.createElement("div");
+        alert.className = "alert alert-info text-center";
+        alert.textContent = "No earthquake events are available for this selection.";
+        host.replaceChildren(alert);
         return;
     }
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "table-responsive";
-
     const table = document.createElement("table");
-    table.className = "table table-hover align-middle events-table";
+    table.className = "table table-hover align-middle";
 
-    const caption = document.createElement("caption");
-    caption.className = "visually-hidden";
-    caption.textContent =
-        "Earthquake events with magnitude, location, time and depth.";
-
-    const thead = document.createElement("thead");
-    thead.className = "table-light";
-
-    const headerRow = document.createElement("tr");
-
-    for (const heading of [
-        "Magnitude",
-        "Severity",
-        "Location",
-        "Event time (UTC)",
-        "Depth",
-        "Details"
-    ]) {
-        const th = document.createElement("th");
-
-        th.scope = "col";
-        th.textContent = heading;
-
-        headerRow.append(th);
-    }
-
-    thead.append(headerRow);
+    table.innerHTML = `
+        <caption class="visually-hidden">
+            Earthquake events with magnitude, location, time and depth.
+        </caption>
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Magnitude</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Location</th>
+                <th scope="col">Event time (UTC)</th>
+                <th scope="col">Depth</th>
+                <th scope="col">Details</th>
+            </tr>
+        </thead>
+    `;
 
     const tbody = document.createElement("tbody");
-    const fragment = document.createDocumentFragment();
 
-    for (const earthquake of events) {
-        if (!earthquake || typeof earthquake.id !== "string") {
-            continue;
-        }
-
+    events.slice(0, 200).forEach(event => {
         const row = document.createElement("tr");
-
-        const severity = getSeverityClass(earthquake.magnitude);
-
-        row.append(
-            createTableCell(formatMagnitude(earthquake.magnitude))
-        );
-
         const severityCell = document.createElement("td");
-        severityCell.append(createSeverityBadge(severity));
-        row.append(severityCell);
-
-        row.append(
-            createTableCell(
-                typeof earthquake.place === "string" &&
-                earthquake.place.trim()
-                    ? earthquake.place
-                    : "Location unavailable",
-                "event-location"
-            )
-        );
-
-        row.append(
-            createTableCell(formatEventTime(earthquake.time)),
-            createTableCell(formatDepth(earthquake.depthKm))
-        );
-
         const actionCell = document.createElement("td");
         const button = document.createElement("button");
 
+        severityCell.append(createSeverityBadge(event.magnitude));
+
         button.type = "button";
-        button.className = "btn btn-sm btn-outline-success";
+        button.className = "btn btn-outline-success btn-sm";
         button.textContent = "View details";
+        button.setAttribute("aria-label", `View details for ${event.place}`);
 
-        button.setAttribute(
-            "aria-label",
-            `View details for ${earthquake.place || "earthquake"}`
-        );
-
-        button.addEventListener("click", () => {
-            if (typeof onSelect === "function") {
-              onSelect(earthquake.id);
-          }
-        }); 
+        button.addEventListener("click", () => onSelect?.(event.id));
 
         actionCell.append(button);
-        row.append(actionCell);
 
-        fragment.append(row);
-    }
+    row.append(
+    createCell(formatMagnitude(event.magnitude)),
+    severityCell,
+    createCell(event.place),
+    createCell(formatEventTime(event.time)),
+    createCell(formatDepth(event.depthKm)),
+    actionCell
+);
 
-    tbody.append(fragment);
-    table.append(caption, thead, tbody);
+        tbody.append(row);
+    });
+
+    table.append(tbody);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-responsive";
     wrapper.append(table);
 
     host.replaceChildren(wrapper);
@@ -198,83 +135,48 @@ export function renderEvents(events, { onSelect } = {}) {
 
 function createDetailRow(label, value) {
     const row = document.createElement("div");
-    row.className = "event-detail-row";
+    row.className = "list-group-item d-flex flex-column gap-1";
 
     const heading = document.createElement("span");
-    heading.className = "event-detail-label";
+    heading.className = "small text-secondary fw-semibold";
     heading.textContent = label;
 
     const content = document.createElement("span");
-    content.className = "event-detail-value";
+    content.className = "fw-medium";
     content.textContent = value;
 
     row.append(heading, content);
-
     return row;
-}
-
-function validUSGSUrl(value) {
-    if (typeof value !== "string") {
-        return false;
-    }
-
-    try {
-        const url = new URL(value);
-
-        return url.protocol === "https:"
-            && url.hostname === "earthquake.usgs.gov"
-            && url.pathname.startsWith("/earthquakes/eventpage/")
-            && url.username === ""
-            && url.password === "";
-    } catch {
-        return false;
-    }
 }
 
 export function renderEventDetails(event) {
     const host = document.getElementById("details-host");
-
-    if (!host) {
-        return;
-    }
+    if (!host) return;
 
     if (!event) {
-        const empty = document.createElement("div");
-        empty.className = "empty-detail";
-
-        const title = document.createElement("h4");
-        title.textContent = "Select an earthquake";
-
-        const message = document.createElement("p");
-        message.textContent =
-            "Choose an event from the map, list, or featured cards to explore its details.";
-
-        empty.append(title, message);
-        host.replaceChildren(empty);
-
+        const alert = document.createElement("div");
+        alert.className = "alert alert-info";
+        alert.textContent = "Select an earthquake from the map, list, or featured cards to explore its details.";
+        host.replaceChildren(alert);
         return;
     }
 
-    const severity = getSeverityClass(event.magnitude);
-
     const section = document.createElement("section");
-    section.className = "event-detail-card";
+    section.className = "d-flex flex-column gap-3";
 
     const heading = document.createElement("h4");
-    heading.className = "event-detail-title";
-    heading.textContent = event.place || "Location unavailable";
+    heading.className = "h5 fw-bold";
+    heading.textContent = event.place;
 
     const magnitude = document.createElement("p");
-    magnitude.className = "event-detail-magnitude";
-    magnitude.textContent =
-        `Magnitude ${formatMagnitude(event.magnitude)}`;
+    magnitude.className = "h3 fw-bold mb-0";
+    magnitude.textContent = `Magnitude ${formatMagnitude(event.magnitude)}`;
 
-    const badge = createSeverityBadge(severity);
+    const severity = getSeverity(event.magnitude);
 
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.className =
-        "btn btn-outline-success btn-sm event-collapse-toggle";
+    toggle.className = "btn btn-outline-success btn-sm align-self-start";
     toggle.textContent = "Hide event information";
     toggle.dataset.bsToggle = "collapse";
     toggle.dataset.bsTarget = "#event-details-collapse";
@@ -285,47 +187,20 @@ export function renderEventDetails(event) {
     panel.id = "event-details-collapse";
     panel.className = "collapse show";
 
-    const content = document.createElement("div");
-    content.className = "event-detail-list";
+    const list = document.createElement("div");
+    list.className = "list-group";
 
-    content.append(
-        createDetailRow(
-            "Location",
-            event.place || "Location unavailable"
-        ),
-        createDetailRow(
-            "Magnitude",
-            formatMagnitude(event.magnitude)
-        ),
-        createDetailRow(
-            "Severity",
-            severityLabels[severity]
-        ),
-        createDetailRow(
-            "Event time (UTC)",
-            formatEventTime(event.time)
-        ),
-        createDetailRow(
-            "Depth",
-            formatDepth(event.depthKm)
-        ),
-        createDetailRow(
-            "Latitude",
-            formatCoordinates(
-                event.latitude,
-                event.latitude >= 0 ? "N" : "S"
-            )
-        ),
-        createDetailRow(
-            "Longitude",
-            formatCoordinates(
-                event.longitude,
-                event.longitude >= 0 ? "E" : "W"
-            )
-        )
-    );
+    [
+        ["Location", event.place],
+        ["Magnitude", formatMagnitude(event.magnitude)],
+        ["Severity", severityLabels[severity]],
+        ["Event time (UTC)", formatEventTime(event.time)],
+        ["Depth", formatDepth(event.depthKm)],
+        ["Latitude", formatCoordinates(event.latitude, event.latitude >= 0 ? "N" : "S")],
+        ["Longitude", formatCoordinates(event.longitude, event.longitude >= 0 ? "E" : "W")]
+    ].forEach(([label, value]) => list.append(createDetailRow(label, value)));
 
-    panel.append(content);
+    panel.append(list);
 
     panel.addEventListener("shown.bs.collapse", () => {
         toggle.textContent = "Hide event information";
@@ -335,35 +210,17 @@ export function renderEventDetails(event) {
         toggle.textContent = "Show event information";
     });
 
-    const linkContainer = document.createElement("div");
-    linkContainer.className = "event-source-link";
+    section.append(heading, magnitude, createSeverityBadge(event.magnitude), toggle, panel);
 
-    if (validUSGSUrl(event.url)) {
+    if (event.url) {
         const link = document.createElement("a");
-
         link.href = event.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        link.className = "link-success fw-semibold";
         link.textContent = "View original USGS event";
-
-        linkContainer.append(link);
-    } else {
-        const unavailable = document.createElement("span");
-
-        unavailable.textContent =
-            "Original USGS event link unavailable.";
-
-        linkContainer.append(unavailable);
+        section.append(link);
     }
-
-    section.append(
-        heading,
-        magnitude,
-        badge,
-        toggle,
-        panel,
-        linkContainer
-    );
 
     host.replaceChildren(section);
 }
